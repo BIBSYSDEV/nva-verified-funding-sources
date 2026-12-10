@@ -61,6 +61,7 @@ public class NfrApiClient {
   }
 
   @JacocoGenerated
+  @SuppressWarnings("PMD.DoNotUseThreads")
   private BadGatewayException logAndCreateCustomException(Exception e) {
     var message = "Failed to communicate with NFR rest api!";
     LOGGER.error(message, e);

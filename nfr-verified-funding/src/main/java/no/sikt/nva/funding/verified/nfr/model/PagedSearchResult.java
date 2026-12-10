@@ -56,7 +56,6 @@ public class PagedSearchResult<T> {
   @JsonProperty(HITS_FIELD_NAME)
   private final List<T> hits;
 
-  @SuppressWarnings("PMD.LawOfDemeter")
   public PagedSearchResult(
       URI context, URI baseUri, int queryOffset, int querySize, int totalSize, List<T> hits) {
     this.context = context;
@@ -120,7 +119,6 @@ public class PagedSearchResult<T> {
         : null;
   }
 
-  @SuppressWarnings("PMD.OnlyOneReturn")
   private static URI calculatePreviousResults(int queryOffset, int querySize, URI baseUri) {
     if (queryOffset > 0) {
       var previousOffset = Math.max(0, queryOffset - querySize);
