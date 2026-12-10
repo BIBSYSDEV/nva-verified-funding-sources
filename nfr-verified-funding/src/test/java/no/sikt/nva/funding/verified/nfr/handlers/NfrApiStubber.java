@@ -36,15 +36,14 @@ public class NfrApiStubber {
 
     var url = getSearchPath(projectId);
 
-    attempt(
-            () ->
-                stubFor(
-                    get(url)
-                        .willReturn(
-                            aResponse()
-                                .withHeader(CONTENT_TYPE, APPLICATION_JSON_CHARSET_UTF_8)
-                                .withBody(dtoObjectMapper.writeValueAsString(responseObject))
-                                .withStatus(HttpURLConnection.HTTP_OK))))
+    attempt(() ->
+            stubFor(
+                get(url)
+                    .willReturn(
+                        aResponse()
+                            .withHeader(CONTENT_TYPE, APPLICATION_JSON_CHARSET_UTF_8)
+                            .withBody(dtoObjectMapper.writeValueAsString(responseObject))
+                            .withStatus(HttpURLConnection.HTTP_OK))))
         .orElseThrow();
     return projectId;
   }
@@ -62,15 +61,14 @@ public class NfrApiStubber {
 
     var url = getSearchPath(projectId);
 
-    attempt(
-            () ->
-                stubFor(
-                    get(url)
-                        .willReturn(
-                            aResponse()
-                                .withHeader(CONTENT_TYPE, APPLICATION_JSON_CHARSET_UTF_8)
-                                .withBody(dtoObjectMapper.writeValueAsString(responseObject))
-                                .withStatus(HttpURLConnection.HTTP_OK))))
+    attempt(() ->
+            stubFor(
+                get(url)
+                    .willReturn(
+                        aResponse()
+                            .withHeader(CONTENT_TYPE, APPLICATION_JSON_CHARSET_UTF_8)
+                            .withBody(dtoObjectMapper.writeValueAsString(responseObject))
+                            .withStatus(HttpURLConnection.HTTP_OK))))
         .orElseThrow();
     return projectId;
   }
@@ -80,15 +78,14 @@ public class NfrApiStubber {
 
     var url = getSearchPath(projectId);
 
-    attempt(
-            () ->
-                stubFor(
-                    get(url)
-                        .willReturn(
-                            aResponse()
-                                .withHeader(CONTENT_TYPE, APPLICATION_JSON_CHARSET_UTF_8)
-                                .withBody(dtoObjectMapper.writeValueAsString("{}"))
-                                .withStatus(HttpURLConnection.HTTP_BAD_REQUEST))))
+    attempt(() ->
+            stubFor(
+                get(url)
+                    .willReturn(
+                        aResponse()
+                            .withHeader(CONTENT_TYPE, APPLICATION_JSON_CHARSET_UTF_8)
+                            .withBody(dtoObjectMapper.writeValueAsString("{}"))
+                            .withStatus(HttpURLConnection.HTTP_BAD_REQUEST))))
         .orElseThrow();
     return projectId;
   }
@@ -123,15 +120,14 @@ public class NfrApiStubber {
             + "&size="
             + size;
 
-    attempt(
-            () ->
-                stubFor(
-                    get(url)
-                        .willReturn(
-                            aResponse()
-                                .withHeader(CONTENT_TYPE, APPLICATION_JSON_CHARSET_UTF_8)
-                                .withBody(dtoObjectMapper.writeValueAsString(responseObject))
-                                .withStatus(HttpURLConnection.HTTP_OK))))
+    attempt(() ->
+            stubFor(
+                get(url)
+                    .willReturn(
+                        aResponse()
+                            .withHeader(CONTENT_TYPE, APPLICATION_JSON_CHARSET_UTF_8)
+                            .withBody(dtoObjectMapper.writeValueAsString(responseObject))
+                            .withStatus(HttpURLConnection.HTTP_OK))))
         .orElseThrow();
 
     return leadName;
@@ -153,15 +149,14 @@ public class NfrApiStubber {
             + "&size="
             + size;
 
-    attempt(
-            () ->
-                stubFor(
-                    get(url)
-                        .willReturn(
-                            aResponse()
-                                .withHeader(CONTENT_TYPE, APPLICATION_JSON_CHARSET_UTF_8)
-                                .withBody(dtoObjectMapper.writeValueAsString(responseObject))
-                                .withStatus(HttpURLConnection.HTTP_OK))))
+    attempt(() ->
+            stubFor(
+                get(url)
+                    .willReturn(
+                        aResponse()
+                            .withHeader(CONTENT_TYPE, APPLICATION_JSON_CHARSET_UTF_8)
+                            .withBody(dtoObjectMapper.writeValueAsString(responseObject))
+                            .withStatus(HttpURLConnection.HTTP_OK))))
         .orElseThrow();
 
     return matches;
