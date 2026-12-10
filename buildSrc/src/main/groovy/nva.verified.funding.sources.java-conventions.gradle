@@ -10,7 +10,10 @@ nva {
         languageVersion = 25
     }
     pmd {
-        rulesetFile = rootProject.file('config/pmd/ruleset.xml')
+        excludedRules = [
+                'AvoidCatchingGenericException',
+                'UnitTestContainsTooManyAsserts'
+        ]
     }
     spotless {
         enabled = true
