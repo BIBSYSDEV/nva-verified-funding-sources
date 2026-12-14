@@ -130,16 +130,13 @@ public class QueryNfrFundingsHandler extends ApiGatewayHandler<Void, PagedSearch
 
     var hits =
         searchResult.getHits().stream()
-            .filter(
-                funding ->
-                    funding
-                        .getLeadName()
-                        .toLowerCase(Locale.ROOT)
-                        .equals(name.toLowerCase(Locale.ROOT)))
-            .map(
-                funding ->
-                    funding.asFunding(
-                        apiDomain, basePath, cristinBasePath, cristinFundingSourcesPath))
+            .filter(funding ->
+                funding
+                    .getLeadName()
+                    .toLowerCase(Locale.ROOT)
+                    .equals(name.toLowerCase(Locale.ROOT)))
+            .map(funding ->
+                funding.asFunding(apiDomain, basePath, cristinBasePath, cristinFundingSourcesPath))
             .collect(Collectors.toList());
 
     var baseUri = new UriWrapper(HTTPS, apiDomain).addChild(basePath, "nfr").getUri();
@@ -160,10 +157,8 @@ public class QueryNfrFundingsHandler extends ApiGatewayHandler<Void, PagedSearch
 
     var hits =
         searchResult.getHits().stream()
-            .map(
-                funding ->
-                    funding.asFunding(
-                        apiDomain, basePath, cristinBasePath, cristinFundingSourcesPath))
+            .map(funding ->
+                funding.asFunding(apiDomain, basePath, cristinBasePath, cristinFundingSourcesPath))
             .collect(Collectors.toList());
 
     var baseUri = new UriWrapper(HTTPS, apiDomain).addChild(basePath, "nfr").getUri();
