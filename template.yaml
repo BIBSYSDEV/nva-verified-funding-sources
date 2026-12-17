@@ -63,6 +63,9 @@ Parameters:
     Type: AWS::SSM::Parameter::Value<CommaDelimitedList>
     Default: CognitoAuthorizerUrls
 
+Conditions:
+  IsProd: !Equals [!Ref ApiDomain, api.nva.unit.no]
+
 Resources:
   ApiAccessLogGroup:
     Type: AWS::Logs::LogGroup
@@ -151,10 +154,16 @@ Resources:
       RestApiId: !Ref NvaVerifiedFundingSourcesApi
       Stage: !Ref NvaVerifiedFundingSourcesApi.Stage
 
+  # Only in prod, and from the minimum of three regions, to limit load on the external API
   ProjectBankHealthCheck:
     Type: AWS::Route53::HealthCheck
+    Condition: IsProd
     Properties:
       HealthCheckConfig:
+        Regions:
+          - eu-west-1
+          - us-east-1
+          - us-west-2
         Port: 443
         Type: HTTPS
         ResourcePath: /prosjektbanken/rest/cristin/search?query=healthcheck
@@ -165,6 +174,7 @@ Resources:
 
   ProjectBankHealthAlarm:
     Type: AWS::CloudWatch::Alarm
+    Condition: IsProd
     Properties:
       AlarmName: !Sub External-NFR-ProjectBank-API-HealthCheck-${NvaVerifiedFundingSourcesApi} # NvaVerifiedFundingSourcesApi is here just to make the name unique
       AlarmDescription: Check if external NFR ProjectBank API is healthy
